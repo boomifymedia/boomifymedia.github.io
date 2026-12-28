@@ -124,15 +124,6 @@ figcaption strong{display:block}
 .contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px clamp(40px,7vw,120px)}
 .contact h2{font-size:clamp(2.3rem,5.6vw,5rem);font-weight:800}
 .contact .intro{font-size:1.2rem;line-height:1.5;margin:24px 0 36px;max-width:28em}
-.reach{list-style:none;padding:0}
-.reach a{display:inline-block;padding:6px 0;font-size:1.15rem;font-weight:600;text-underline-offset:5px}
-address{font-style:normal;margin-top:28px}
-form{background:var(--white);padding:clamp(24px,3vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:20px}
-form label{display:block;font-weight:600}
-form .full{grid-column:1/-1}
-input:not([type=range]),select,textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:11px 14px;border:1.5px solid var(--black);border-radius:0;background:var(--white);font-weight:400}
-textarea{min-height:130px;resize:vertical}
-form .note{color:var(--grey);font-size:.97rem}
 
 footer{padding-block:32px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
@@ -170,7 +161,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
   .grid{gap:32px 0}
   .item{grid-column:1/-1}
   .shot{height:66vw}
-  .services dl,.facts,form,.d-text{grid-template-columns:minmax(0,1fr)}
+  .services dl,.facts,.d-text{grid-template-columns:minmax(0,1fr)}
   .d-text p,.d-act{grid-column:1;grid-row:auto}
   .cta .btn{flex:1 1 100%}
 }
@@ -279,9 +270,6 @@ blockquote span{opacity:var(--o,1)}
 /* contact */
 .contact{background:linear-gradient(120deg,#FDE1CC,#fff,#FEE7D5,#FDD3B5);background-size:260% 260%;animation:shift 14s ease-in-out infinite alternate}
 @keyframes shift{to{background-position:100% 100%}}
-form{border-radius:30px}
-input:not([type=range]),select,textarea{border-radius:14px;border-color:#767676;transition:border-color .2s,box-shadow .2s}
-form :is(input,select,textarea):focus{outline:0;border-color:#141821;box-shadow:0 0 0 4px #F97316}
 dialog{border-radius:30px;transition:transform .45s var(--ease),opacity .3s}
 @starting-style{dialog[open]{transform:translateY(50px) scale(.94);opacity:0}}
 .d-art{background:var(--grad)}
@@ -309,15 +297,35 @@ dialog{border-radius:30px;transition:transform .45s var(--ease),opacity .3s}
 .sky i:nth-child(3){background:radial-gradient(closest-side,#FEE7D5ee,#FEE7D500)}
 .wave{border-color:#F97316}
 .bars i.on{background:linear-gradient(#F97316,#E25A0A)}
-header .btn,form .btn{border:0;background:var(--grad);color:#fff;font-weight:700;box-shadow:0 12px 24px -10px #E25A0Aaa}
-header .btn:hover,form .btn:hover{background:var(--black);color:#fff}
+header .btn{border:0;background:var(--grad);color:#fff;font-weight:700;box-shadow:0 12px 24px -10px #E25A0Aaa}
+header .btn:hover{background:var(--black);color:#fff}
 .btn:hover{color:#fff}
 .btn:not(.line):hover{background:var(--grad)}
-header .btn:hover,form .btn:hover{background:var(--black)}
+header .btn:hover{background:var(--black)}
 .filters button[aria-pressed=true]{color:#fff}
 .play svg{fill:#fff}
 .live a{background:#FEE7D5}.live a:hover{background:#FDC9A3}
-form{box-shadow:0 30px 60px -34px #E25A0A99}
+
+/* contact links */
+.contact .wrap{align-items:center}
+.contact .intro{margin-bottom:0}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.way{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:190px;padding:26px;border-radius:26px;background:#fff;text-decoration:none;box-shadow:0 24px 46px -32px #E25A0A99;transition:transform .4s var(--spring),background .3s;overflow-wrap:anywhere}
+.way strong{font:700 1.5rem/1.1 Unbounded,sans-serif;letter-spacing:-.03em}
+.way span{line-height:1.45;font-weight:500}
+.way.main{background:var(--grad)}
+.way:hover{transform:translateY(-7px)}
+.way:not(.main):hover{background:#FEE7D5}
+@media(max-width:600px){.ways{grid-template-columns:minmax(0,1fr);gap:12px}.way{min-height:0;gap:8px;padding:22px}}
+
+/* connect for more work */
+.more{margin-top:clamp(56px,7vw,96px);padding:clamp(28px,4.5vw,64px);border-radius:30px;background:linear-gradient(120deg,#F97316,#FBA362,#F97316);background-size:220% 220%;animation:shift 9s ease-in-out infinite alternate;display:grid;grid-template-columns:1.4fr auto;gap:28px 48px;align-items:center}
+.more h3{font-size:clamp(1.6rem,3.4vw,2.9rem);font-weight:700;margin-bottom:14px}
+.more p{font-size:1.2rem;line-height:1.5;max-width:30em}
+.more-act{display:flex;flex-direction:column;gap:12px}
+.more .btn:not(.line):hover{background:#fff;color:#141821}
+@media(max-width:960px){.more{grid-template-columns:minmax(0,1fr)}.more-act{flex-flow:row wrap}}
+@media(max-width:600px){.more-act .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -369,6 +377,10 @@ form{box-shadow:0 30px 60px -34px #E25A0A99}
           <li><a href="https://gabbus.in" target="_blank" rel="noopener">gabbus.in</a></li>
           <li><a href="https://enjoylelick.com" target="_blank" rel="noopener">enjoylelick.com</a></li>
         </ul>
+      </div>
+      <div class="more rise">
+        <div><h3>Connect for more work</h3><p>This is only some of what we’ve done. Message us and we’ll show you more.</p></div>
+        <div class="more-act"><a class="btn" href="https://wa.me/918288952390?text=Hello%20Boomify%20Media!%20I%20saw%20your%20portfolio.%20Please%20show%20me%20more%20of%20your%20work." target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn line" href="https://www.instagram.com/boomify.media/" target="_blank" rel="noopener">See our Instagram</a></div>
       </div>
     </div>
   </section>
@@ -424,23 +436,14 @@ form{box-shadow:0 30px 60px -34px #E25A0A99}
     <div class="wrap">
       <div>
         <h2 class="rise">Ready to <span class="hot">BOOM?</span></h2>
-        <p class="intro">Tell us what you’re building, what’s in the way and where you want to go.</p>
-        <ul class="reach">
-          <li><a href="mailto:boomifymedia@gmail.com">boomifymedia@gmail.com</a></li>
-          <li><a href="tel:+917018632788">+91 70186 32788</a></li>
-          <li><a href="https://wa.me/918288952390" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
-        </ul>
-        <address>S-127, 1st Floor, Orbit Signature Walk<br>VIP Road, Zirakpur, Punjab 140603<br><a href="https://www.google.com/maps/search/?api=1&query=Orbit+Signature+Walk+VIP+Road+Zirakpur+Punjab+140603" target="_blank" rel="noopener">Open in Google Maps</a></address>
+        <p class="intro">Tell us what you want to build. Pick the easiest way to reach us.</p>
       </div>
-      <form id="form">
-        <label>Full name<input name="name" autocomplete="name" required></label>
-        <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
-        <label class="full">Service
-          <select name="service" required><option value="">Select a service</option><option>Website development</option><option>App &amp; software development</option><option>Admin panels &amp; dashboards</option><option>CRM solutions</option><option>Branding &amp; graphic design</option><option>Meta ads &amp; SEO</option><option>Video production &amp; editing</option><option>Explainers &amp; motion graphics</option><option>Something else</option></select></label>
-        <label class="full">Project details<textarea name="details" required></textarea></label>
-        <div class="full"><button class="btn" type="submit">Send on WhatsApp</button></div>
-        <p class="full note">This opens WhatsApp with your message ready to send.</p>
-      </form>
+      <div class="ways">
+        <a class="way main" href="https://wa.me/918288952390?text=Hello%20Boomify%20Media!%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener"><strong>WhatsApp</strong><span>Chat with us</span></a>
+        <a class="way" href="tel:+918288952390"><strong>Call</strong><span>+91 82889 52390</span></a>
+        <a class="way" href="mailto:boomifymedia@gmail.com"><strong>Email</strong><span>boomifymedia@gmail.com</span></a>
+        <a class="way" href="https://www.google.com/maps/search/?api=1&query=Orbit+Signature+Walk+VIP+Road+Zirakpur+Punjab+140603" target="_blank" rel="noopener"><strong>Visit</strong><span>S-127, 1st Floor, Orbit Signature Walk, VIP Road, Zirakpur, Punjab 140603</span></a>
+      </div>
     </div>
   </section>
 </main>
@@ -541,12 +544,6 @@ const toggle = o => { nav.classList.toggle("open", o); menu.setAttribute("aria-e
 menu.onclick = () => toggle(!nav.classList.contains("open"));
 nav.onclick = e => { if (e.target.tagName === "A") toggle(false); };
 
-/* enquiry form: opens WhatsApp */
-$("#form").onsubmit = e => {
-  e.preventDefault(); const f = new FormData(e.target);
-  const m = `Hello Boomify Media!\n\nName: ${f.get("name")}\nPhone: ${f.get("phone")}\nService: ${f.get("service")}\n\n${f.get("details")}`;
-  window.open("https://wa.me/918288952390?text=" + encodeURIComponent(m), "_blank", "noopener");
-};
 /* ---------- Motion ---------- */
 PROJECTS.forEach((p,i) => p.el.style.viewTransitionName = "p" + i);
 /* tap or click "boom" for a shockwave */
